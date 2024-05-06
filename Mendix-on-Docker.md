@@ -10,7 +10,7 @@ On Microsoft Windows, install Docker Desktop https://docs.docker.com/desktop/ins
 On Linux, it's a very similar provisioning, see e.g. https://docs.docker.com/desktop/install/ubuntu/.
 
 ## Mendix on Docker on Photon OS on WSL2
-For mobile and web apps, it's not necessary to host a flavor of an operating system with UI. There are many approachs thinkable, e.g. Mendix on Windows Nano, Mendix on CBL-Mariner, Mendix on Ubuntu server. The actual recipe is at a very early stage and allows to make use of VMware Photon OS on WSL2.
+For mobile and web apps, it's not necessary to host a flavor of an operating system with UI. There are many options, e.g. Mendix on Windows Nano, Mendix on CBL-Mariner, Mendix on Ubuntu server, etc. The actual recipe is at a very early stage and allows to make use of VMware Photon OS on WSL2.
 
 # Prerequisites
 - Laptop Lenovo Yoga Pro i9 on Microsoft Windows 11

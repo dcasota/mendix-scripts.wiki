@@ -25,12 +25,20 @@ For mobile and web apps, it's not necessary to host a flavor of an operating sys
   # Open (in host browser) http://localhost
   ```
 
-- Mendix docker buildpack needs docker-compose.
+- Mendix docker buildpack requires docker-compose.
   ```
   cd $HOME
   sudo curl -SL https://github.com/docker/compose/releases/download/v2.27.0/docker-compose-linux-x86_64 -o /usr/local/bin/docker-compose
   sudo chmod a+x /usr/local/bin/docker-compose
   sudo ln -s /usr/local/bin/docker-compose /usr/bin/docker-compose
+  ```
+
+- Also, install docker-buildx.
+  ```
+  cd $HOME
+  sudo mkdir -p $HOME/.docker/cli-plugins
+  sudo curl -SL https://github.com/docker/buildx/releases/download/v0.14.0/buildx-v0.14.0.linux-amd64 -o $HOME/.docker/cli-plugins/docker-buildx
+  sudo chmod +x $HOME/.docker/cli-plugins/docker-buildx
   ```
 
 - Now let's install Mendix docker buildpack. The actual latest TAG is v5.0.4. See https://github.com/mendix/docker-mendix-buildpack/tree/latest?tab=readme-ov-file#getting-started

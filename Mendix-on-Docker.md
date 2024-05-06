@@ -58,7 +58,14 @@ For mobile and web apps, it's not necessary to host a flavor of an operating sys
 - Let's use the first created app (SLA Task App) from academy.mendix.com.
 
   In the free edition of Github, there are several upload limitations. The following recipe show how to store a Mendix App on Github.
-  
+
+   For a deployment, create a deployment package of your app in Mendix Studio using F7.   
+   ![image](https://github.com/dcasota/mendix-scripts/assets/14890243/e57ed82d-538f-4e16-b8d5-ee0db5f07079)
+
+   The generated output is a file with .mda extension.  .mda stands for "Mendix Deployment Archive".
+   Be aware: It has nothing to do with the Microsoft Access Add-In extension type as depicted.
+   ![image](https://github.com/dcasota/mendix-scripts/assets/14890243/94bc1849-1e77-4163-a561-f8a1e09b9b19)
+
    Clone the repository.
    ```
    PS C:\Users\dcaso> git clone https://github.com/dcasota/mendix-scripts
@@ -70,62 +77,59 @@ For mobile and web apps, it's not necessary to host a flavor of an operating sys
    Receiving objects: 100% (12/12), 4.44 KiB | 1.11 MiB/s, done.
    Resolving deltas: 100% (1/1), done.
    PS C:\Users\dcaso> cd .\mendix-scripts\
+   PS C:\Users\dcaso\mendix-scripts> git config --global user.email "you@example.com"
+   PS C:\Users\dcaso\mendix-scripts> git config --global user.name "Your Name"
    ```
-
-   Good to know: For a deployment, you can create a deployment package of your app in Mendix Studio using F7.   
-   ![image](https://github.com/dcasota/mendix-scripts/assets/14890243/e57ed82d-538f-4e16-b8d5-ee0db5f07079)
-
-   The generated output is a file with .mda extension.  .mda stands for "Mendix Deployment Archive".
-   Be aware: It has nothing to do with the Microsoft Access Add-In extension type as depicted.
-   ![image](https://github.com/dcasota/mendix-scripts/assets/14890243/94bc1849-1e77-4163-a561-f8a1e09b9b19)
-
-   Copy the SLA Task App to the directory e.g.
+ 
+   Copy the .mda file to the directory e.g.
    ```
-   PS C:\Users\dcaso\mendix-scripts> copy "C:\Users\dcaso\Mendix\SLA Task app-main\releases\SLA Task app_1.0.0.607da0dc.mda" "SLA Task app_1.0.0.607da0dc.mda"
+   PS C:\Users\dcaso\mendix-scripts> copy "C:\Users\dcaso\Mendix\SLA Task app-main\releases\SLA Task app_1.0.0.607da0dc.mda"
    ```
 
    Proceed with the following steps.
    ```
-   PS C:\Users\dcaso\mendix-scripts> git config --global user.email "you@example.com"
-   PS C:\Users\dcaso\mendix-scripts> git config --global user.name "Your Name"
    PS C:\Users\dcaso\mendix-scripts> git add .
-   PS C:\Users\dcaso\mendix-scripts> git commit -m "SLA Task App from academy.mendix.com added."
-   [main 60df344] SLA test app from academy.mendix.com added.
+   PS C:\Users\dcaso\mendix-scripts> git commit -m "SLA Task App created during studies from academy.mendix.com added."
+   [main 1b5b11a] SLA Task App created during studies from academy.mendix.com added.
     1 file changed, 0 insertions(+), 0 deletions(-)
-    create mode 100644 SLA_Task_App.mpk
+    create mode 100644 SLA Task app_1.0.0.607da0dc.mda
    PS C:\Users\dcaso\mendix-scripts> git push origin
-   info: please complete authentication in your browser...
    Enumerating objects: 4, done.
    Counting objects: 100% (4/4), done.
    Delta compression using up to 20 threads
    Compressing objects: 100% (3/3), done.
-   Writing objects: 100% (3/3), 49.36 MiB | 2.94 MiB/s, done.
+   Writing objects: 100% (3/3), 53.09 MiB | 4.02 MiB/s, done.
    Total 3 (delta 0), reused 0 (delta 0), pack-reused 0 (from 0)
+   remote: warning: See https://gh.io/lfs for more information.
+   remote: warning: File SLA Task app_1.0.0.607da0dc.mda is 53.20 MB; this is larger than GitHub's recommended maximum file size of 50.00 MB
+   remote: warning: GH001: Large files detected. You may want to try Git Large File Storage - https://git-lfs.github.com.
    To https://github.com/dcasota/mendix-scripts
-      66a500c..60df344  main -> main
+      da83625..1b5b11a  main -> main
    PS C:\Users\dcaso\mendix-scripts>
    ```
-   The uploaded Mendix package file is available on `https://github.com/dcasota/mendix-scripts/blob/main/SLA%20Task%20app_1.0.0.607da0dc.mda`.
+   The uploaded Mendix package file is available on `https://github.com/dcasota/mendix-scripts/raw/main/SLA%20Task%20app_1.0.0.607da0dc.mda`.
 
-- (DOES NOT WORK YET) With respect to the recipe `tests/integrationtest.sh, we use a similar approach to download and start the Mendix SLA Task App.
+- With respect to the recipe `tests/integrationtest.sh, here a similar approach to populate the root file system, download the Mendix SLA Task App and prepare for run.
 
    ```
    echo "Downloading project"
    sudo mkdir -p downloads build
-   sudo curl -L https://github.com/dcasota/mendix-scripts/blob/main/SLA%20Task%20app_1.0.0.607da0dc.mda -o downloads/SLA_Task_App.mpk
-   sudo unzip downloads/SLA_Task_App.mpk -d build/
+   sudo curl -L https://github.com/dcasota/mendix-scripts/raw/main/SLA%20Task%20app_1.0.0.607da0dc.mda -o downloads/SLA_Task_App.mda
+   sudo unzip downloads/SLA_Task_App.mda -d build/
 
    echo "Building app rootfs"
-   docker build -t mendix-rootfs:app -f rootfs-app.dockerfile .
+   sudo docker build -t mendix-rootfs:app -f rootfs-app.dockerfile .
 
    echo "Building builder rootfs"
-   docker build -t mendix-rootfs:builder -f rootfs-builder.dockerfile .
+   sudo docker build -t mendix-rootfs:builder -f rootfs-builder.dockerfile .
 
    echo "Building SLA Task App"
    export BUILDPACK_VERSION="v5.0.4"
-   docker build \
+   sudo docker build \
         --build-arg BUILD_PATH=build \
         --build-arg BUILDER_ROOTFS_IMAGE=mendix-rootfs:builder \
         --build-arg ROOTFS_IMAGE=mendix-rootfs:app \
         -t mendix-testapp:$BUILDPACK_VERSION .
    ```
+
+- (DOES NOT WORK YET) Run the dockerized application.

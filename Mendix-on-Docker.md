@@ -121,7 +121,7 @@ With respect to the built-in test application and recipe `tests/integrationtest.
       ```
       echo "Downloading project"
       sudo mkdir -p downloads build
-      sudo curl -L https://github.com/dcasota/mendix-scripts/raw/main/SLA%20Task%20app_1.0.0.73c73fb0.mda -o downloads/SLA_Task_App.mda
+      sudo curl -L https://github.com/dcasota/mendix-scripts/raw/main/SLA%20Task%20app_1.0.0.84822022.mda -o downloads/SLA_Task_App.mda
       sudo unzip downloads/SLA_Task_App.mda -d build/
       ```
    
@@ -174,7 +174,7 @@ With respect to the built-in test application and recipe `tests/integrationtest.
                   start_period: 10s
                   timeout: 3s
               environment:
-                  ADMIN_PASSWORD: MxAdmin1stApp
+                  ADMIN_PASSWORD: Password123!
                   MXRUNTIME_DatabaseType: HSQLDB
                   DATABASE_ENDPOINT: 'jdbc:hsqldb:file:~/data/database/db:mem:mendix'
                   MXRUNTIME_DatabaseJdbcUrl: 'jdbc:hsqldb:file:~/data/database/db:mem:mendix'
@@ -191,9 +191,9 @@ With respect to the built-in test application and recipe `tests/integrationtest.
 
 Actually, docker start fails, see [Docker-Mendix-SLA-TaskApp-AdminPwdIssue-Logfile.txt](https://github.com/dcasota/mendix-scripts/files/15223616/Docker-Mendix-SLA-TaskApp-AdminPwdIssue-Logfile.txt). The admin user credentials seem to be wrong. On the Mendix community, there is a thread with a similar issue content, see https://community.mendix.com/link/space/app-development/questions/113715.
 
-I've specified a password for the MxAdmin, but this didn't help yet.  
+I've specified another user and password for the MxAdmin, but this didn't help yet.  
 
-![image](https://github.com/dcasota/mendix-scripts/assets/14890243/0ad25a92-c46c-40f7-afc9-12c3367c38ed)
+![image](https://github.com/dcasota/mendix-scripts/assets/14890243/17c694d3-58b8-4487-8c10-4cb5aba4aefd)
 
 The root cause is by design.
 

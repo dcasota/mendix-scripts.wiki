@@ -71,7 +71,13 @@ For mobile and web apps, it's not necessary to host a flavor of an operating sys
    Resolving deltas: 100% (1/1), done.
    PS C:\Users\dcaso> cd .\mendix-scripts\
    ```
-   Copy the SLA Task App to the directory. Then, proceed with the following steps.
+
+   Copy the SLA Task App to the directory e.g.
+   ```
+   PS C:\Users\dcaso\mendix-scripts> copy "C:\Users\dcaso\Mendix\SLA Task app-main\releases\SLA Task app_1.0.0.607da0dc.mda" "SLA Task app_1.0.0.607da0dc.mda"
+   ```
+
+   Proceed with the following steps.
    ```
    PS C:\Users\dcaso\mendix-scripts> git config --global user.email "you@example.com"
    PS C:\Users\dcaso\mendix-scripts> git config --global user.name "Your Name"
@@ -91,4 +97,28 @@ For mobile and web apps, it's not necessary to host a flavor of an operating sys
    To https://github.com/dcasota/mendix-scripts
       66a500c..60df344  main -> main
    PS C:\Users\dcaso\mendix-scripts>
+   ```
+   The uploaded Mendix package file is available on `https://github.com/dcasota/mendix-scripts/blob/main/SLA%20Task%20app_1.0.0.607da0dc.mda`.
+
+- (DOES NOT WORK YET) With respect to the recipe `tests/integrationtest.sh, we use a similar approach to download and start the Mendix SLA Task App.
+
+   ```
+   echo "Downloading project"
+   sudo mkdir -p downloads build
+   sudo curl -L https://github.com/dcasota/mendix-scripts/blob/main/SLA%20Task%20app_1.0.0.607da0dc.mda -o downloads/SLA_Task_App.mpk
+   sudo unzip downloads/SLA_Task_App.mpk -d build/
+
+   echo "Building app rootfs"
+   docker build -t mendix-rootfs:app -f rootfs-app.dockerfile .
+
+   echo "Building builder rootfs"
+   docker build -t mendix-rootfs:builder -f rootfs-builder.dockerfile .
+
+   echo "Building SLA Task App"
+   export BUILDPACK_VERSION="v5.0.4"
+   docker build \
+        --build-arg BUILD_PATH=build \
+        --build-arg BUILDER_ROOTFS_IMAGE=mendix-rootfs:builder \
+        --build-arg ROOTFS_IMAGE=mendix-rootfs:app \
+        -t mendix-testapp:$BUILDPACK_VERSION .
    ```

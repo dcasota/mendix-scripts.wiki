@@ -121,7 +121,7 @@ With respect to the built-in test application and recipe `tests/integrationtest.
       ```
       echo "Downloading project"
       sudo mkdir -p downloads build
-      sudo curl -L https://github.com/dcasota/mendix-scripts/raw/main/SLA%20Task%20app_1.0.0.607da0dc.mda -o downloads/SLA_Task_App.mda
+      sudo curl -L https://github.com/dcasota/mendix-scripts/raw/main/SLA%20Task%20app_1.0.0.73c73fb0.mda -o downloads/SLA_Task_App.mda
       sudo unzip downloads/SLA_Task_App.mda -d build/
       ```
    

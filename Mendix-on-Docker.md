@@ -10,7 +10,7 @@ On Microsoft Windows, install Docker Desktop https://docs.docker.com/desktop/ins
 On Linux, it's a very similar provisioning, see e.g. https://docs.docker.com/desktop/install/ubuntu/.
 
 ## Mendix on Docker on Photon OS on WSL2
-For mobile and web apps, it's not necessary to host a flavor of an operating system with UI. There are many options, e.g. Mendix on Windows Nano, Mendix on CBL-Mariner, Mendix on Ubuntu server, etc. The actual recipe is at a very early stage and allows to make use of VMware Photon OS on WSL2.
+For mobile and web apps, it's not necessary to host a flavor of an operating system with UI. There are many options, e.g. Mendix on Windows Nano, Mendix on CBL-Mariner, Mendix on Ubuntu server, etc. The actual recipe is at a very early stage and allows to make use of VMware By Broadcom Photon OS on WSL2.
 
 # Prerequisites
 - Laptop Lenovo Yoga Pro i9 on Microsoft Windows 11
@@ -114,76 +114,76 @@ For mobile and web apps, it's not necessary to host a flavor of an operating sys
 
 # Mendix App docker build
 Building a Mendix App docker container is described in https://github.com/mendix/docker-mendix-buildpack.
-With respect to the built-in test application and recipe `tests/integrationtest.sh`, here a similar approach to download the Mendix SLA Task App, to populate the root file system and to process docker build.
+With respect to the built-in test application and recipe `tests/integrationtest.sh`, here a similar approach to download the Mendix SLA Task App, to populate the root file system and to process docker build on Linux.
 
-   1. First, we download the Mendix App project which has been uploaded to the github repository.  
-
-   ```
-   echo "Downloading project"
-   sudo mkdir -p downloads build
-   sudo curl -L https://github.com/dcasota/mendix-scripts/raw/main/SLA%20Task%20app_1.0.0.607da0dc.mda -o downloads/SLA_Task_App.mda
-   sudo unzip downloads/SLA_Task_App.mda -d build/
-   ```
+   1. On VMware By Broadcom Photon OS on WSL2, first we download the packaged Mendix App which has been uploaded to the github repository.  
+ 
+      ```
+      echo "Downloading project"
+      sudo mkdir -p downloads build
+      sudo curl -L https://github.com/dcasota/mendix-scripts/raw/main/SLA%20Task%20app_1.0.0.607da0dc.mda -o downloads/SLA_Task_App.mda
+      sudo unzip downloads/SLA_Task_App.mda -d build/
+      ```
    
    2. We need to build the app rootfs and the builder rootfs.  
 
-   ```
-   echo "Building app rootfs"
-   sudo docker build -t mendix-rootfs:app -f rootfs-app.dockerfile .
+      ```
+      echo "Building app rootfs"
+      sudo docker build -t mendix-rootfs:app -f rootfs-app.dockerfile .
 
-   echo "Building builder rootfs"
-   sudo docker build -t mendix-rootfs:builder -f rootfs-builder.dockerfile .
-   ```
+      echo "Building builder rootfs"
+      sudo docker build -t mendix-rootfs:builder -f rootfs-builder.dockerfile .
+      ```
 
    3. Now, we can build the Mendix App.  
 
-   Important: Accordingly to https://github.com/mendix/docker-mendix-buildpack/issues/191, there is an issue with cloud foundry build pack. I had a similar issue and noticed that the built-in cf_build_pack version used was 5.0.9. Therefore in `docker build` see `--build-arg CF_BUILDPACK=v5.0.16`.
+      Important: Accordingly to https://github.com/mendix/docker-mendix-buildpack/issues/191, there is an issue with cloud foundry build pack. I had a similar issue and noticed that the built-in cf_build_pack version used was 5.0.9. Therefore in `docker build` see `--build-arg CF_BUILDPACK=v5.0.16`.
 
-   ```
-   echo "Building SLA Task App"
-   export BUILDPACK_VERSION="v1.0.0"
-   # Important: In docker build tag naming only lower case is allowed.
-   sudo docker build \
-        --build-arg BUILD_PATH=build \
-        --build-arg ROOTFS_IMAGE=mendix-rootfs:app \
-        --build-arg BUILDER_ROOTFS_IMAGE=mendix-rootfs:builder \
-        --build-arg CF_BUILDPACK=v5.0.16 \
-        --tag sla_task_app:$BUILDPACK_VERSION .
-   ```
+      ```
+      echo "Building SLA Task App"
+      export BUILDPACK_VERSION="v1.0.0"
+      # Important: In docker build tag naming only lower case is allowed.
+      sudo docker build \
+           --build-arg BUILD_PATH=build \
+           --build-arg ROOTFS_IMAGE=mendix-rootfs:app \
+           --build-arg BUILDER_ROOTFS_IMAGE=mendix-rootfs:builder \
+           --build-arg CF_BUILDPACK=v5.0.16 \
+           --tag sla_task_app:$BUILDPACK_VERSION .
+      ```
 
    4. (DOES NOT WORK YET) Run the dockerized application.  
 
-   The SLA Task App uses the built-in database.
+      The SLA Task App uses the built-in database.
 
-   ![image](https://github.com/dcasota/mendix-scripts/assets/14890243/81c8ecd5-cdcd-4a0f-9c89-3a715249f4ee)
+      ![image](https://github.com/dcasota/mendix-scripts/assets/14890243/81c8ecd5-cdcd-4a0f-9c89-3a715249f4ee)
    
-   In Mendix, the default database is HSQLDB.
-   Hence, from a service yaml file perspective, the configuration is quite simple.
+      In Mendix, the default database is HSQLDB.
+      Hence, from a service yaml file perspective, the configuration is quite simple.
+      
+      ```
+      sudo cat <<EOFInstall | sudo tee docker-compose-SLA-Task-App.yml
+      version: "1.0.0"
 
-   ```
-   sudo cat <<EOFInstall | sudo tee docker-compose-SLA-Task-App.yml
-   version: "1.0.0"
+      services:
+          mendixapp:
+              image: sla_task_app:$BUILDPACK_VERSION
+              healthcheck:
+                  test: ["CMD", "curl", "-f", "http://localhost"]
+                  interval: 15s
+                  retries: 2
+                  start_period: 10s
+                  timeout: 3s
+              environment:
+                  ADMIN_PASSWORD: MxAdmin1stApp
+                  MXRUNTIME_DatabaseType: HSQLDB
+                  DATABASE_ENDPOINT: 'jdbc:hsqldb:file:~/data/database/db:mem:mendix'
+                  MXRUNTIME_DatabaseJdbcUrl: 'jdbc:hsqldb:file:~/data/database/db:mem:mendix'
+              ports:
+                  - 8080:8080
+              # restart: always
+      EOFInstall
+      sudo docker-compose -f docker-compose-SLA-Task.yml up
+      ```
 
-   services:
-       mendixapp:
-           image: sla_task_app:$BUILDPACK_VERSION
-           healthcheck:
-               test: ["CMD", "curl", "-f", "http://localhost"]
-               interval: 15s
-               retries: 2
-               start_period: 10s
-               timeout: 3s
-           environment:
-               ADMIN_PASSWORD: MxAdmin1stApp
-               MXRUNTIME_DatabaseType: HSQLDB
-               DATABASE_ENDPOINT: 'jdbc:hsqldb:file:~/data/database/db:mem:mendix'
-               MXRUNTIME_DatabaseJdbcUrl: 'jdbc:hsqldb:file:~/data/database/db:mem:mendix'
-           ports:
-               - 8080:8080
-           # restart: always
-   EOFInstall
-   sudo docker-compose -f docker-compose-SLA-Task.yml up
-   ```
-
-   Actually, docker start fails, see [Docker-Mendix-SLA-TaskApp-AdminPwdIssue-Logfile.txt](https://github.com/dcasota/mendix-scripts/files/15223616/Docker-Mendix-SLA-TaskApp-AdminPwdIssue-Logfile.txt). The admin user credentials seem to be wrong.
+      Actually, docker start fails, see [Docker-Mendix-SLA-TaskApp-AdminPwdIssue-Logfile.txt](https://github.com/dcasota/mendix-scripts/files/15223616/Docker-Mendix-SLA-TaskApp-AdminPwdIssue-Logfile.txt). The admin user credentials seem to be wrong.
   

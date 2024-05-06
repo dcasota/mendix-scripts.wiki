@@ -256,7 +256,7 @@ However, there are quite a few tests and steps missing, such as:
     `WARNING - MendixSSO: NOT starting MendixSSO request handlers, as it is disabled by the configuration`  
     `ERROR - Connector: 404 - file not found for file: mxdevtools/`  
 
-- On Photon OS, `journalctl` should be observed.  
+- On Photon OS, `journalctl` content should be observed.  
 
 - Application resource performance footprint  
 

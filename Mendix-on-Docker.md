@@ -109,7 +109,7 @@ For mobile and web apps, it's not necessary to host a flavor of an operating sys
    ```
    The uploaded Mendix package file is available on `https://github.com/dcasota/mendix-scripts/raw/main/SLA%20Task%20app_1.0.0.607da0dc.mda`.
 
-- With respect to the recipe `tests/integrationtest.sh, here a similar approach to populate the root file system, download the Mendix SLA Task App and prepare for run.
+- With respect to the recipe `tests/integrationtest.sh`, here a similar approach to download the Mendix SLA Task App, to populate the root file system and to process docker build.
 
    ```
    echo "Downloading project"

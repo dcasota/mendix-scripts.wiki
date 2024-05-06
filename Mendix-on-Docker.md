@@ -3,7 +3,8 @@ Developers with Mendix Studio on Windows typically want to test their applicatio
 ### Windows
 On Microsoft Windows, install Docker Desktop https://docs.docker.com/desktop/install/windows-install/. Search for "Mendix" to find e.g. the sample.app-kubernetes.  
 
-![image](https://github.com/dcasota/mendix-scripts/assets/14890243/eb255b94-5df0-46ca-8657-ee56398c3231)
+![image](https://github.com/dcasota/mendix-scripts/assets/14890243/e904f195-48a8-4645-8e63-0414767a9813)
+
 
 ### Linux
 On Linux, it's a very similar provisioning, see e.g. https://docs.docker.com/desktop/install/ubuntu/.

@@ -161,7 +161,7 @@ With respect to the built-in test application and recipe `tests/integrationtest.
       Hence, from a service yaml file perspective, the configuration is quite simple.
       
       ```
-      sudo cat <<EOFInstall | sudo tee docker-compose-SLA-Task-App.yml
+      sudo cat <<EOFInstall | sudo tee docker-compose-sla_task_app.yml
       version: "1.0.0"
 
       services:
@@ -182,7 +182,7 @@ With respect to the built-in test application and recipe `tests/integrationtest.
                   - 8080:8080
               # restart: always
       EOFInstall
-      sudo docker-compose -f docker-compose-SLA-Task.yml up
+      sudo docker-compose -f docker-compose-sla_task_app.yml up
       ```
 
       Actually, docker start fails, see [Docker-Mendix-SLA-TaskApp-AdminPwdIssue-Logfile.txt](https://github.com/dcasota/mendix-scripts/files/15223616/Docker-Mendix-SLA-TaskApp-AdminPwdIssue-Logfile.txt). The admin user credentials seem to be wrong. On the Mendix community, there is a thread with a similar issue content, see https://community.mendix.com/link/space/app-development/questions/113715.

@@ -111,6 +111,8 @@ For mobile and web apps, it's not necessary to host a flavor of an operating sys
 
 - With respect to the recipe `tests/integrationtest.sh`, here a similar approach to download the Mendix SLA Task App, to populate the root file system and to process docker build.
 
+   Accordingly to https://github.com/mendix/docker-mendix-buildpack/issues/191, there is an issue with cloud foundry build pack. I had a similar issue and noticed that the built-in cf_build_pack version used was 5.0.9. Therefore in `docker build` see `--build-arg CF_BUILDPACK=v5.0.16`.
+
    ```
    echo "Downloading project"
    sudo mkdir -p downloads build
@@ -136,7 +138,6 @@ For mobile and web apps, it's not necessary to host a flavor of an operating sys
 
 - (DOES NOT WORK YET) Run the dockerized application.
 
-
    The SLA Task App uses the built-in database.
 
    ![image](https://github.com/dcasota/mendix-scripts/assets/14890243/81c8ecd5-cdcd-4a0f-9c89-3a715249f4ee)
@@ -150,7 +151,7 @@ For mobile and web apps, it's not necessary to host a flavor of an operating sys
 
    services:
        mendixapp:
-           image: sla_task_app:v1.0.0
+           image: sla_task_app:$BUILDPACK_VERSION
            healthcheck:
                test: ["CMD", "curl", "-f", "http://localhost"]
                interval: 15s

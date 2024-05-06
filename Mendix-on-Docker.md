@@ -72,6 +72,13 @@ For mobile and web apps, it's not necessary to host a flavor of an operating sys
    PS C:\Users\dcaso> cd .\mendix-scripts\
    ```
 
+   Good to know: For a deployment, you can create a deployment package of your app in Mendix Studio using F7.   
+   ![image](https://github.com/dcasota/mendix-scripts/assets/14890243/e57ed82d-538f-4e16-b8d5-ee0db5f07079)
+
+   The generated output is a file with .mda extension.  .mda stands for "Mendix Deployment Archive".
+   Be aware: It has nothing to do with the Microsoft Access Add-In extension type as depicted.
+   ![image](https://github.com/dcasota/mendix-scripts/assets/14890243/94bc1849-1e77-4163-a561-f8a1e09b9b19)
+
    Copy the SLA Task App to the directory e.g.
    ```
    PS C:\Users\dcaso\mendix-scripts> copy "C:\Users\dcaso\Mendix\SLA Task app-main\releases\SLA Task app_1.0.0.607da0dc.mda" "SLA Task app_1.0.0.607da0dc.mda"

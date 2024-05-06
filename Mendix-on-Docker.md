@@ -41,7 +41,7 @@ For mobile and web apps, it's not necessary to host a flavor of an operating sys
   sudo chmod +x $HOME/.docker/cli-plugins/docker-buildx
   ```
 
-- Now let's install Mendix docker buildpack. The actual latest TAG is v5.0.4. See https://github.com/mendix/docker-mendix-buildpack/tree/latest?tab=readme-ov-file#getting-started
+- Now install Mendix docker buildpack. The actual latest TAG is v5.0.4. See https://github.com/mendix/docker-mendix-buildpack/tree/latest?tab=readme-ov-file#getting-started
   ```
   cd $HOME
   git clone --branch v5.0.4 --config core.autocrlf=false https://github.com/mendix/docker-mendix-buildpack
@@ -54,4 +54,41 @@ For mobile and web apps, it's not necessary to host a flavor of an operating sys
 
   The test application has been successfully processed. [Docker-Mendix-BuildPack-Installation-Logfile.txt](https://github.com/dcasota/mendix-scripts/files/15219429/Docker-Mendix-BuildPack-Installation-Logfile.txt).
 
+ 
+- Let's use the first created app (SLA Task App) from academy.mendix.com.
+
+  In the free edition of Github, there are several upload limitations. The following recipe show how to store a Mendix App on Github.
   
+   Clone the repository.
+   ```
+   PS C:\Users\dcaso> git clone https://github.com/dcasota/mendix-scripts
+   Cloning into 'mendix-scripts'...
+   remote: Enumerating objects: 12, done.
+   remote: Counting objects: 100% (12/12), done.
+   remote: Compressing objects: 100% (7/7), done.
+   remote: Total 12 (delta 1), reused 0 (delta 0), pack-reused 0
+   Receiving objects: 100% (12/12), 4.44 KiB | 1.11 MiB/s, done.
+   Resolving deltas: 100% (1/1), done.
+   PS C:\Users\dcaso> cd .\mendix-scripts\
+   ```
+   Copy the SLA Task App to the directory. Then, proceed with the following steps.
+   ```
+   PS C:\Users\dcaso\mendix-scripts> git config --global user.email "you@example.com"
+   PS C:\Users\dcaso\mendix-scripts> git config --global user.name "Your Name"
+   PS C:\Users\dcaso\mendix-scripts> git add .
+   PS C:\Users\dcaso\mendix-scripts> git commit -m "SLA Task App from academy.mendix.com added."
+   [main 60df344] SLA test app from academy.mendix.com added.
+    1 file changed, 0 insertions(+), 0 deletions(-)
+    create mode 100644 SLA_Task_App.mpk
+   PS C:\Users\dcaso\mendix-scripts> git push origin
+   info: please complete authentication in your browser...
+   Enumerating objects: 4, done.
+   Counting objects: 100% (4/4), done.
+   Delta compression using up to 20 threads
+   Compressing objects: 100% (3/3), done.
+   Writing objects: 100% (3/3), 49.36 MiB | 2.94 MiB/s, done.
+   Total 3 (delta 0), reused 0 (delta 0), pack-reused 0 (from 0)
+   To https://github.com/dcasota/mendix-scripts
+      66a500c..60df344  main -> main
+   PS C:\Users\dcaso\mendix-scripts>
+   ```

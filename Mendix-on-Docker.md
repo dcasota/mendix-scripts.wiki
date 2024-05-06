@@ -17,9 +17,7 @@ For mobile and web apps, it's not necessary to host a flavor of an operating sys
 
 - Mendix Studio, compatible to your Mendix App: I used Mendix Studio 10.0.0 as recommended for the https://academy.mendix.com course.
 
-- Your packaged Mendix App as github repository source. Let's use the first created app (SLA Task App) from the https://academy.mendix.com course.
-
-  In the free edition of Github, there are several upload limitations. The following recipe show how to store a Mendix App on Github.
+- Your packaged Mendix App. Let's use the first created app (SLA Task App) from the https://academy.mendix.com course.
 
    For a deployment, create a deployment package of your app in Mendix Studio using F7.   
    ![image](https://github.com/dcasota/mendix-scripts/assets/14890243/e57ed82d-538f-4e16-b8d5-ee0db5f07079)
@@ -28,7 +26,12 @@ For mobile and web apps, it's not necessary to host a flavor of an operating sys
    Be aware: It has nothing to do with the Microsoft Access Add-In extension type as depicted.
    ![image](https://github.com/dcasota/mendix-scripts/assets/14890243/94bc1849-1e77-4163-a561-f8a1e09b9b19)
 
-   Clone the repository.
+- For reproducibility purposes, this github repository is used as an upload for the packaged Mendix App.
+
+  Good to know: In the free edition of Github, there are several upload limitations. The following recipe shows how to store a Mendix App on Github.
+
+  Clone the repository.
+
    ```
    PS C:\Users\dcaso> git clone https://github.com/dcasota/mendix-scripts
    Cloning into 'mendix-scripts'...
@@ -71,7 +74,7 @@ For mobile and web apps, it's not necessary to host a flavor of an operating sys
    ```
    The uploaded Mendix package file is available on `https://github.com/dcasota/mendix-scripts/raw/main/SLA%20Task%20app_1.0.0.607da0dc.mda`.
 
-- To make run the Mendix App on Linux, we [install Photon OS on WSL2](https://github.com/dcasota/photonos-scripts/wiki/Photon-OS-on-WSL2) on the laptop.
+- To make run the Mendix App as docker container on Linux, we [install Photon OS on WSL2](https://github.com/dcasota/photonos-scripts/wiki/Photon-OS-on-WSL2) on the laptop.
 
 - On Photon OS on WSL2, check localhost connectivity e.g. through nginx container.
 
@@ -107,11 +110,11 @@ For mobile and web apps, it's not necessary to host a flavor of an operating sys
   
   ![image](https://github.com/dcasota/mendix-scripts/assets/14890243/61e245f2-dde3-461f-9644-38140c3a5a7c)
 
-  The test application has been successfully processed. [Docker-Mendix-BuildPack-Installation-Logfile.txt](https://github.com/dcasota/mendix-scripts/files/15219429/Docker-Mendix-BuildPack-Installation-Logfile.txt).
+  The Mendix buildpack built-in test application has been successfully processed. [Docker-Mendix-BuildPack-Installation-Logfile.txt](https://github.com/dcasota/mendix-scripts/files/15219429/Docker-Mendix-BuildPack-Installation-Logfile.txt).
 
 # Mendix App docker build
-Building a Mendix App as docker container is described in https://github.com/mendix/docker-mendix-buildpack.
-With respect to the built-in test app and recipe `tests/integrationtest.sh`, here a similar approach to download the Mendix SLA Task App, to populate the root file system and to process docker build.
+Building a Mendix App docker container is described in https://github.com/mendix/docker-mendix-buildpack.
+With respect to the built-in test application and recipe `tests/integrationtest.sh`, here a similar approach to download the Mendix SLA Task App, to populate the root file system and to process docker build.
 
    1. First, we download the Mendix App project which has been uploaded to the github repository.  
 

@@ -185,5 +185,5 @@ With respect to the built-in test application and recipe `tests/integrationtest.
       sudo docker-compose -f docker-compose-SLA-Task.yml up
       ```
 
-      Actually, docker start fails, see [Docker-Mendix-SLA-TaskApp-AdminPwdIssue-Logfile.txt](https://github.com/dcasota/mendix-scripts/files/15223616/Docker-Mendix-SLA-TaskApp-AdminPwdIssue-Logfile.txt). The admin user credentials seem to be wrong.
+      Actually, docker start fails, see [Docker-Mendix-SLA-TaskApp-AdminPwdIssue-Logfile.txt](https://github.com/dcasota/mendix-scripts/files/15223616/Docker-Mendix-SLA-TaskApp-AdminPwdIssue-Logfile.txt). The admin user credentials seem to be wrong. On the Mendix community, there is a thread with a similar issue content, see https://community.mendix.com/link/space/app-development/questions/113715.
   

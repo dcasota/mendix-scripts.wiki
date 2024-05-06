@@ -187,7 +187,13 @@ With respect to the built-in test application and recipe `tests/integrationtest.
 
       Actually, docker start fails, see [Docker-Mendix-SLA-TaskApp-AdminPwdIssue-Logfile.txt](https://github.com/dcasota/mendix-scripts/files/15223616/Docker-Mendix-SLA-TaskApp-AdminPwdIssue-Logfile.txt). The admin user credentials seem to be wrong. On the Mendix community, there is a thread with a similar issue content, see https://community.mendix.com/link/space/app-development/questions/113715.
 
-      I've specified a password for the MxAdmin, but this didn't help yet.
+      I've specified a password for the MxAdmin, but this didn't help yet.  
+
       ![image](https://github.com/dcasota/mendix-scripts/assets/14890243/0ad25a92-c46c-40f7-afc9-12c3367c38ed)
+
+      The root cause is by design. First, commit local changes.   
+
+      ![image](https://github.com/dcasota/mendix-scripts/assets/14890243/53ea4d3f-b714-4418-acaa-473bd2056a92)
+
 
   

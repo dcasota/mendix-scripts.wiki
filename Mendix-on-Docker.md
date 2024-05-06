@@ -1,6 +1,9 @@
-Developers with Mendix Studio on Windows typically want to test their applications dockerized on Windows and on Linux.
+[Tanzu Application Service (TAS)](https://docs.vmware.com/en/VMware-Tanzu-Application-Service/index.html) allows you to develop and deploy apps to public and private clouds extensibly, automatically, and flexibly from Tanzu Operations Manager. This capability is a big plus for [Mendix](www.mendix.com) enterprise applications, too. TAS for VMs is certified by the Cloud Foundry Foundation. 
 
-This wiki entry contains a step-by-step-guide to make run a dockerized Mendix App on WSL2.
+Typically, Mendix developers do not need much to know about VMware Tanzu. They simply want to test their applications and are glad to make use of [Cloud Foundry](https://docs.mendix.com/developerportal/deploy/cloud-foundry-deploy/).
+
+For a very simple Ops prequel use case, the following wiki entry contains a step-by-step-guide to make run a Mendix application on Docker, primarily focussed on Docker on Photon OS (on WSL2).
+
 
 ### Windows
 On Microsoft Windows, simply install Docker Desktop https://docs.docker.com/desktop/install/windows-install/. Search for "Mendix" to find e.g. the sample.app-kubernetes for testing purposes.
@@ -12,7 +15,7 @@ On Microsoft Windows, simply install Docker Desktop https://docs.docker.com/desk
 On Linux, it's a very similar provisioning, see e.g. https://docs.docker.com/desktop/install/ubuntu/.
 
 ## Mendix on Docker on Photon OS on WSL2
-For mobile and web apps, it's not necessary to host a flavor of an operating system with UI. There are many alternatives, e.g. Mendix on Windows Nano, Mendix on CBL-Mariner, Mendix on Ubuntu server, etc. The actual recipe is at a very early stage and allows to make use of VMware By Broadcom Photon OS on WSL2.
+For mobile and web apps, it's not necessary to host a flavor of an operating system with UI. There are many alternatives, e.g. Mendix on Windows Nano, Mendix on CBL-Mariner, Mendix on Ubuntu server, Mendix on Redhat enterprise server, etc. The actual recipe is at a very early stage and allows to make use of VMware By Broadcom Photon OS on WSL2.
 
 Photon OS is an open-source, secure and small Linux distro. The closed-source, commercial version is used in many VMware By Broadcom virtual appliances such as VCSA, vSphere replication, skyline health, etc.
 

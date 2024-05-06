@@ -14,7 +14,9 @@ On Linux, it's a very similar provisioning, see e.g. https://docs.docker.com/des
 ## Mendix on Docker on Photon OS on WSL2
 For mobile and web apps, it's not necessary to host a flavor of an operating system with UI. There are many alternatives, e.g. Mendix on Windows Nano, Mendix on CBL-Mariner, Mendix on Ubuntu server, etc. The actual recipe is at a very early stage and allows to make use of VMware By Broadcom Photon OS on WSL2.
 
-VMware By Broadcom Photon OS is 
+Photon OS is an open-source, secure and small Linux distro. The closed-source, commercial version is used in many VMware By Broadcom virtual appliances such as VCSA, vSphere replication, skyline health, etc.
+
+Good to know: Mendix x86_64 applications can run on docker using the [Mendix BuildPack](https://github.com/mendix/docker-mendix-buildpack). Its root file system for apps and builder is based on Redhat's Universal Base Image (ubi8) minimal:latest.
 
 # Prerequisites
 - Laptop Lenovo Yoga Pro i9 on Microsoft Windows 11

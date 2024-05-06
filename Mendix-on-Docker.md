@@ -1,7 +1,9 @@
 Developers with Mendix Studio on Windows typically want to test their applications dockerized on Windows and on Linux.
 
+This wiki entry contains a step-by-step-guide to make run a dockerized Mendix App on WSL2.
+
 ### Windows
-On Microsoft Windows, install Docker Desktop https://docs.docker.com/desktop/install/windows-install/. Search for "Mendix" to find e.g. the sample.app-kubernetes.  
+On Microsoft Windows, simply install Docker Desktop https://docs.docker.com/desktop/install/windows-install/. Search for "Mendix" to find e.g. the sample.app-kubernetes for testing purposes.
 
 ![image](https://github.com/dcasota/mendix-scripts/assets/14890243/e904f195-48a8-4645-8e63-0414767a9813)
 
@@ -10,7 +12,9 @@ On Microsoft Windows, install Docker Desktop https://docs.docker.com/desktop/ins
 On Linux, it's a very similar provisioning, see e.g. https://docs.docker.com/desktop/install/ubuntu/.
 
 ## Mendix on Docker on Photon OS on WSL2
-For mobile and web apps, it's not necessary to host a flavor of an operating system with UI. There are many options, e.g. Mendix on Windows Nano, Mendix on CBL-Mariner, Mendix on Ubuntu server, etc. The actual recipe is at a very early stage and allows to make use of VMware By Broadcom Photon OS on WSL2.
+For mobile and web apps, it's not necessary to host a flavor of an operating system with UI. There are many alternatives, e.g. Mendix on Windows Nano, Mendix on CBL-Mariner, Mendix on Ubuntu server, etc. The actual recipe is at a very early stage and allows to make use of VMware By Broadcom Photon OS on WSL2.
+
+VMware By Broadcom Photon OS is 
 
 # Prerequisites
 - Laptop Lenovo Yoga Pro i9 on Microsoft Windows 11
@@ -238,8 +242,8 @@ However, there are quite a few tests and steps missing, such as:
   The vmmemWSL process consumes about 4gb ram without any applied optimizations.
    ![image](https://github.com/dcasota/mendix-scripts/assets/14890243/70906a56-ab86-40ee-b8bf-623b532b7fdf)
 
-- On Photon OS, see [creation output](https://github.com/dcasota/mendix-scripts/files/15225584/Docker-Mendix-SLA-TaskApp-Logfile.txt)  
-  The following errors and warnings have to be negotiated.
+- On Photon OS, see [creation output](https://github.com/dcasota/mendix-scripts/files/15225584/Docker-Mendix-SLA-TaskApp-Logfile.txt)    
+  The following errors and warnings have to be negotiated.  
     `WARN[0000] /home/dcaso/docker-mendix-buildpack/docker-compose-sla_task_app.yml: 'version' is obsolete`  
     `WARNING: CF_INSTANCE_INDEX environment variable not found, assuming cluster leader responsibility...`  
     `WARNING: External file store not configured.`  
@@ -250,11 +254,13 @@ However, there are quite a few tests and steps missing, such as:
     `WARNING - MendixSSO: NOT starting MendixSSO request handlers, as it is disabled by the configuration`  
     `ERROR - Connector: 404 - file not found for file: mxdevtools/`  
 
-- On Photon OS, `journalctl` should be observed.
+- On Photon OS, `journalctl` should be observed.  
 
-- Application resource performance footprint
-  Using top inside Photon OS, the application resource performance footprint should be examined.
-   ![image](https://github.com/dcasota/mendix-scripts/assets/14890243/10e9a129-3195-4801-b048-5aa122e841c6)
+- Application resource performance footprint  
 
-- Docker insights and application logfiles
+  Using top inside Photon OS, the application resource performance footprint should be examined.  
+
+   ![image](https://github.com/dcasota/mendix-scripts/assets/14890243/10e9a129-3195-4801-b048-5aa122e841c6)  
+
+- Docker insights and application logfiles  
   I didn't took the time yet to expose logfiles for further analytics.

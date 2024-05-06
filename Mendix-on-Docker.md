@@ -48,7 +48,10 @@ For mobile and web apps, it's not necessary to host a flavor of an operating sys
   cd docker-mendix-buildpack
   sudo test/integrationtest.sh
   ```
-  The test application has been successfully processed, see 
-[Docker-Mendix-BuildPack-Installation-Logfile.txt](https://github.com/dcasota/mendix-scripts/files/15219429/Docker-Mendix-BuildPack-Installation-Logfile.txt).
+
+  
+  ![image](https://github.com/dcasota/mendix-scripts/assets/14890243/61e245f2-dde3-461f-9644-38140c3a5a7c)
+
+  The test application has been successfully processed. [Docker-Mendix-BuildPack-Installation-Logfile.txt](https://github.com/dcasota/mendix-scripts/files/15219429/Docker-Mendix-BuildPack-Installation-Logfile.txt).
 
   

@@ -124,23 +124,50 @@ For mobile and web apps, it's not necessary to host a flavor of an operating sys
    sudo docker build -t mendix-rootfs:builder -f rootfs-builder.dockerfile .
 
    echo "Building SLA Task App"
-   export BUILDPACK_VERSION="v5.0.4"
+   export BUILDPACK_VERSION="v1.0.0"
+   # Important: In docker build tag naming only lower case is allowed.
    sudo docker build \
         --build-arg BUILD_PATH=build \
-        --build-arg BUILDER_ROOTFS_IMAGE=mendix-rootfs:builder \
         --build-arg ROOTFS_IMAGE=mendix-rootfs:app \
-        -t mendix-testapp:$BUILDPACK_VERSION .
+        --build-arg BUILDER_ROOTFS_IMAGE=mendix-rootfs:builder \
+        --build-arg CF_BUILDPACK=v5.0.16 \
+        --tag sla_task_app:$BUILDPACK_VERSION .
    ```
 
 - (DOES NOT WORK YET) Run the dockerized application.
+
+
+   The SLA Task App uses the built-in database.
+
+   ![image](https://github.com/dcasota/mendix-scripts/assets/14890243/81c8ecd5-cdcd-4a0f-9c89-3a715249f4ee)
+   
+   In Mendix, the default database is HSQLDB.
+   Hence, from a service yaml file perspective, the configuration is quite simple.
+
    ```
-   sudo docker run -it \
-      -e ADMIN_PASSWORD=<yourAdminPassword> \
-      -e MXRUNTIME_DatabaseType=MYSQL \
-      -e MXRUNTIME_DatabaseUserName=mendix \
-      -e MXRUNTIME_DatabasePassword=mendix \
-      -e MXRUNTIME_DatabaseJdbcUrl=mysql://db:3306/mendix \
-      -e MXRUNTIME_DatabaseName=mendix \
-      -t mendix-testapp:$BUILDPACK_VERSION
+   sudo cat <<EOFInstall | sudo tee docker-compose-SLA-Task-App.yml
+   version: "1.0.0"
+
+   services:
+       mendixapp:
+           image: sla_task_app:v1.0.0
+           healthcheck:
+               test: ["CMD", "curl", "-f", "http://localhost"]
+               interval: 15s
+               retries: 2
+               start_period: 10s
+               timeout: 3s
+           environment:
+               ADMIN_PASSWORD: MxAdmin1stApp
+               MXRUNTIME_DatabaseType: HSQLDB
+               DATABASE_ENDPOINT: 'jdbc:hsqldb:file:~/data/database/db:mem:mendix'
+               MXRUNTIME_DatabaseJdbcUrl: 'jdbc:hsqldb:file:~/data/database/db:mem:mendix'
+           ports:
+               - 8080:8080
+           # restart: always
+   EOFInstall
+   sudo docker-compose -f docker-compose-SLA-Task.yml up
    ```
-   The SLA Task App uses the built-in database accordingly to Mendix Studio 10.0.0. The issue "ERROR - M2EE: An error occurred while initializing the Runtime: java.lang.NullPointerException" has similarities to https://github.com/mendix/docker-mendix-buildpack/issues/191.
+
+   Actually, docker start fails, see [Docker-Mendix-SLA-TaskApp-AdminPwdIssue-Logfile.txt](https://github.com/dcasota/mendix-scripts/files/15223616/Docker-Mendix-SLA-TaskApp-AdminPwdIssue-Logfile.txt). The admin user credentials seem to be wrong.
+  

@@ -151,7 +151,7 @@ With respect to the built-in test application and recipe `tests/integrationtest.
            --tag sla_task_app:$BUILDPACK_VERSION .
       ```
 
-   4. (DOES NOT WORK YET) Run the dockerized application.  
+   4. Run the dockerized application.  
 
       The SLA Task App uses the built-in database.
 
@@ -184,6 +184,11 @@ With respect to the built-in test application and recipe `tests/integrationtest.
       EOFInstall
       sudo docker-compose -f docker-compose-sla_task_app.yml up
       ```
+
+   4. Start a web browser on Windows to 127.0.0.1:8080.  
+
+      ![image](https://github.com/dcasota/mendix-scripts/assets/14890243/0203f9cd-59ef-4cfe-a604-d70e86e353e2)
+
 
 # Troubleshooting
 

@@ -133,3 +133,14 @@ For mobile and web apps, it's not necessary to host a flavor of an operating sys
    ```
 
 - (DOES NOT WORK YET) Run the dockerized application.
+   ```
+   sudo docker run -it \
+      -e ADMIN_PASSWORD=<yourAdminPassword> \
+      -e MXRUNTIME_DatabaseType=MYSQL \
+      -e MXRUNTIME_DatabaseUserName=mendix \
+      -e MXRUNTIME_DatabasePassword=mendix \
+      -e MXRUNTIME_DatabaseJdbcUrl=mysql://db:3306/mendix \
+      -e MXRUNTIME_DatabaseName=mendix \
+      -t mendix-testapp:$BUILDPACK_VERSION
+   ```
+   The SLA Task App uses the built-in database accordingly to Mendix Studio 10.0.0. The issue "ERROR - M2EE: An error occurred while initializing the Runtime: java.lang.NullPointerException" has similarities to https://github.com/mendix/docker-mendix-buildpack/issues/191.

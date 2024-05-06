@@ -15,47 +15,9 @@ For mobile and web apps, it's not necessary to host a flavor of an operating sys
 # Prerequisites
 - Laptop Lenovo Yoga Pro i9 on Microsoft Windows 11
 
-- [Install Photon OS on WSL2](https://github.com/dcasota/photonos-scripts/wiki/Photon-OS-on-WSL2) on the laptop.
+- Mendix Studio, compatible to your Mendix App: I used Mendix Studio 10.0.0 as recommended for the https://academy.mendix.com course.
 
-- On Photon OS on WSL2, check localhost connectivity e.g. through nginx container.
-
-  ```
-  sudo docker pull nginx
-  sudo docker container run -p 80:80 --name nginx-container nginx
-  # Open (in host browser) http://localhost
-  ```
-
-- Mendix docker buildpack requires docker-compose.
-  ```
-  cd $HOME
-  sudo curl -SL https://github.com/docker/compose/releases/download/v2.27.0/docker-compose-linux-x86_64 -o /usr/local/bin/docker-compose
-  sudo chmod a+x /usr/local/bin/docker-compose
-  sudo ln -s /usr/local/bin/docker-compose /usr/bin/docker-compose
-  ```
-
-- Also, install docker-buildx.
-  ```
-  cd $HOME
-  sudo mkdir -p $HOME/.docker/cli-plugins
-  sudo curl -SL https://github.com/docker/buildx/releases/download/v0.14.0/buildx-v0.14.0.linux-amd64 -o $HOME/.docker/cli-plugins/docker-buildx
-  sudo chmod +x $HOME/.docker/cli-plugins/docker-buildx
-  ```
-
-- Now install Mendix docker buildpack. The actual latest TAG is v5.0.4. See https://github.com/mendix/docker-mendix-buildpack/tree/latest?tab=readme-ov-file#getting-started
-  ```
-  cd $HOME
-  git clone --branch v5.0.4 --config core.autocrlf=false https://github.com/mendix/docker-mendix-buildpack
-  cd docker-mendix-buildpack
-  sudo test/integrationtest.sh
-  ```
-
-  
-  ![image](https://github.com/dcasota/mendix-scripts/assets/14890243/61e245f2-dde3-461f-9644-38140c3a5a7c)
-
-  The test application has been successfully processed. [Docker-Mendix-BuildPack-Installation-Logfile.txt](https://github.com/dcasota/mendix-scripts/files/15219429/Docker-Mendix-BuildPack-Installation-Logfile.txt).
-
- 
-- Let's use the first created app (SLA Task App) from academy.mendix.com.
+- Your packaged Mendix App as github repository source. Let's use the first created app (SLA Task App) from the https://academy.mendix.com course.
 
   In the free edition of Github, there are several upload limitations. The following recipe show how to store a Mendix App on Github.
 
@@ -109,22 +71,72 @@ For mobile and web apps, it's not necessary to host a flavor of an operating sys
    ```
    The uploaded Mendix package file is available on `https://github.com/dcasota/mendix-scripts/raw/main/SLA%20Task%20app_1.0.0.607da0dc.mda`.
 
-- With respect to the recipe `tests/integrationtest.sh`, here a similar approach to download the Mendix SLA Task App, to populate the root file system and to process docker build.
+- To make run the Mendix App on Linux, we [install Photon OS on WSL2](https://github.com/dcasota/photonos-scripts/wiki/Photon-OS-on-WSL2) on the laptop.
 
-   Accordingly to https://github.com/mendix/docker-mendix-buildpack/issues/191, there is an issue with cloud foundry build pack. I had a similar issue and noticed that the built-in cf_build_pack version used was 5.0.9. Therefore in `docker build` see `--build-arg CF_BUILDPACK=v5.0.16`.
+- On Photon OS on WSL2, check localhost connectivity e.g. through nginx container.
+
+  ```
+  sudo docker pull nginx
+  sudo docker container run -p 80:80 --name nginx-container nginx
+  # Open (in host browser) http://localhost
+  ```
+
+- Mendix docker buildpack requires docker-compose.
+  ```
+  cd $HOME
+  sudo curl -SL https://github.com/docker/compose/releases/download/v2.27.0/docker-compose-linux-x86_64 -o /usr/local/bin/docker-compose
+  sudo chmod a+x /usr/local/bin/docker-compose
+  sudo ln -s /usr/local/bin/docker-compose /usr/bin/docker-compose
+  ```
+
+- Also, install docker-buildx.
+  ```
+  cd $HOME
+  sudo mkdir -p $HOME/.docker/cli-plugins
+  sudo curl -SL https://github.com/docker/buildx/releases/download/v0.14.0/buildx-v0.14.0.linux-amd64 -o $HOME/.docker/cli-plugins/docker-buildx
+  sudo chmod +x $HOME/.docker/cli-plugins/docker-buildx
+  ```
+
+- Now install Mendix docker buildpack. The actual latest TAG is v5.0.4. See https://github.com/mendix/docker-mendix-buildpack/tree/latest?tab=readme-ov-file#getting-started
+  ```
+  cd $HOME
+  git clone --branch v5.0.4 --config core.autocrlf=false https://github.com/mendix/docker-mendix-buildpack
+  cd docker-mendix-buildpack
+  sudo test/integrationtest.sh
+  ```
+  
+  ![image](https://github.com/dcasota/mendix-scripts/assets/14890243/61e245f2-dde3-461f-9644-38140c3a5a7c)
+
+  The test application has been successfully processed. [Docker-Mendix-BuildPack-Installation-Logfile.txt](https://github.com/dcasota/mendix-scripts/files/15219429/Docker-Mendix-BuildPack-Installation-Logfile.txt).
+
+# Mendix App docker build
+Building a Mendix App as docker container is described in https://github.com/mendix/docker-mendix-buildpack.
+With respect to the built-in test app and recipe `tests/integrationtest.sh`, here a similar approach to download the Mendix SLA Task App, to populate the root file system and to process docker build.
+
+   1. First, we download the Mendix App project which has been uploaded to the github repository.  
 
    ```
    echo "Downloading project"
    sudo mkdir -p downloads build
    sudo curl -L https://github.com/dcasota/mendix-scripts/raw/main/SLA%20Task%20app_1.0.0.607da0dc.mda -o downloads/SLA_Task_App.mda
    sudo unzip downloads/SLA_Task_App.mda -d build/
+   ```
+   
+   2. We need to build the app rootfs and the builder rootfs.  
 
+   ```
    echo "Building app rootfs"
    sudo docker build -t mendix-rootfs:app -f rootfs-app.dockerfile .
 
    echo "Building builder rootfs"
    sudo docker build -t mendix-rootfs:builder -f rootfs-builder.dockerfile .
+   ```
 
+   3. Now, we can build the Mendix App.  
+
+   Important: Accordingly to https://github.com/mendix/docker-mendix-buildpack/issues/191, there is an issue with cloud foundry build pack. I had a similar issue and noticed that the built-in cf_build_pack version used was 5.0.9. Therefore in `docker build` see `--build-arg CF_BUILDPACK=v5.0.16`.
+
+   ```
    echo "Building SLA Task App"
    export BUILDPACK_VERSION="v1.0.0"
    # Important: In docker build tag naming only lower case is allowed.
@@ -136,7 +148,7 @@ For mobile and web apps, it's not necessary to host a flavor of an operating sys
         --tag sla_task_app:$BUILDPACK_VERSION .
    ```
 
-- (DOES NOT WORK YET) Run the dockerized application.
+   4. (DOES NOT WORK YET) Run the dockerized application.  
 
    The SLA Task App uses the built-in database.
 

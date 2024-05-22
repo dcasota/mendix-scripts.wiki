@@ -123,7 +123,7 @@ Good to know: Mendix x86_64 applications can run on docker using the [Mendix Bui
   cd $HOME
   git clone --branch v5.0.4 --config core.autocrlf=false https://github.com/mendix/docker-mendix-buildpack
   cd docker-mendix-buildpack
-  sudo test/integrationtest.sh
+  sudo tests/integrationtest.sh
   ```
   
   ![image](https://github.com/dcasota/mendix-scripts/assets/14890243/61e245f2-dde3-461f-9644-38140c3a5a7c)
